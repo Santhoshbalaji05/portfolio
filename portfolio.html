@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Santhosh Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&display=swap" rel="stylesheet">
+  <style>
+    body, html {
+      margin: 0; padding: 0;
+      min-height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: #10193b;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    .bg-mesh {
+      position: fixed;
+      width: 100vw; height: 100vh;
+      left: 0; top: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 30%, #1a2980 40%, transparent 70%),
+                  radial-gradient(circle at 80% 60%, #293fff 30%, transparent 65%),
+                  radial-gradient(circle at 50% 90%, #3575d3 35%, transparent 70%);
+      animation: meshMove 16s ease-in-out infinite;
+    }
+    @keyframes meshMove {
+      0%, 100% {background-position: 20% 30%, 80% 60%, 50% 90%;}
+      50%      {background-position: 40% 40%, 60% 80%, 60% 50%;}
+    }
+    /* Profile round avatar in top-left */
+    .avatar-btn {
+      position: fixed;
+      top: 25px; left: 25px;
+      width: 57px; height: 57px;
+      border-radius: 50%;
+      border: 3px solid #6e8efb;
+      background: #fff;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 1100;
+      box-shadow: 0 4px 16px #31468240;
+      display: flex; align-items: center; justify-content: center;
+      transition: box-shadow .16s;
+    }
+    .avatar-btn img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+    }
+    .avatar-btn:hover { box-shadow: 0 8px 24px #31468299; border-color: #a777e3; }
+    /* Profile modal */
+    .profile-modal-bg {
+      display: none; position: fixed; z-index: 1200; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10,21,40,0.63); align-items: center; justify-content: center;
+      transition: 0.2s;
+    }
+    .profile-modal-bg.open { display: flex; }
+    .profile-modal {
+      background: #161e3a; border-radius: 24px;
+      box-shadow: 0 6px 38px #10193bcc, 0 0 0 5px #324fc22d;
+      padding: 33px 37px 26px;
+      min-width: 290px; max-width: 92vw;
+      color: #eaf1ff; animation: popInModal .37s cubic-bezier(.5,1.81,.58,1.13);
+      position: relative; text-align: center;
+    }
+    @keyframes popInModal {
+      0% {transform: scale(.7) translateY(-30px); opacity: 0;}
+      100% {transform: none; opacity: 1;}
+    }
+    .modal-close {
+      position: absolute; right: 18px; top: 9px; font-size: 1.5em; color: #aabbee;
+      background: none; border: none; cursor: pointer; transition: color .14s;
+    }
+    .modal-close:hover { color: #ff5577; }
+    .modal-photo {
+      width: 104px; height: 104px; border-radius: 50%; border: 3px solid #70a1ff;
+      margin: 7px auto 22px auto; object-fit: cover; box-shadow: 0 4px 22px #374bad70; background: #fff;
+    }
+    .modal-name { font-size: 1.4em; font-weight: 700; margin-bottom: 7px; color: #6e8efb; }
+    .modal-detail { font-size: 1.08em; margin-bottom: 4px;}
+    .modal-detail a { color:#4f89ff; text-decoration: underline; }
+    .modal-title { font-size:1.15em; margin-bottom:20px; color:#b5c4fa;}
+    @media (max-width: 600px) {
+      .profile-modal { padding: 13px 7vw 18px 7vw; }
+      .avatar-btn { top: 9px; left: 9px; width:44px; height:44px;}
+      .modal-photo {width:77px; height:77px;}
+    }
+
+    nav {
+      display: flex;
+      background: rgba(0, 12, 37, 0.96);
+      padding: 0 30px;
+      height: 68px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 12px #0006;
+    }
+    nav .logo {
+      font-size: 2em;
+      font-weight: 700;
+      background: linear-gradient(85deg, #6e8efb, #a777e3, #4f89ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+      margin-right: auto;
+      margin-left: 80px;
+    }
+    nav ul { display: flex; list-style: none; margin: 0;}
+    nav ul li { margin-left: 30px; }
+    nav ul li a, .download-btn {
+      color: #fff; text-decoration: none; font-weight: 600; letter-spacing: 1px;
+      padding: 7px 18px; border-radius: 18px;
+      transition: 0.2s; border: none; background: none; cursor: pointer;
+    }
+    nav ul li a:hover, .download-btn:hover {
+      background: linear-gradient(90deg, #6e8efb, #a777e3, #4f89ff); color: #151f39;
+    }
+    .download-btn {
+      background: linear-gradient(90deg, #6e8efb, #4f89ff 95%);
+      color: #fff; font-weight: 700; margin-left: 35px; border-radius: 25px;
+      box-shadow: 0 5px 18px #142d5b70;
+    }
+    section {
+      padding: 70px 5vw 30px 5vw;
+      max-width: 900px; margin: 0 auto; position: relative;
+    }
+    .section-title {
+      font-size: 2.5em; font-weight: 700; margin-bottom: 40px; letter-spacing: 2px;
+      background: linear-gradient(90deg,#6e8efb 30%,#a777e3 70%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;
+    }
+    #home { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 55vh; text-align: center; }
+    #home h1 {
+      font-size: 3em; font-weight: 700; margin-bottom: 18px;
+      background: linear-gradient(90deg,#70a1ff,#4f89ff,#907efd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    #home p { font-size: 1.2em; color: #e6e6efb3; max-width: 680px; margin: 0 auto; }
+
+    /* Projects Section */
+    #projects { scroll-margin-top: 80px; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 30px;
+    }
+    .project-card {
+      background: linear-gradient(135deg, #263159 70%, #314682 99%);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px #27448f36;
+      padding: 23px; transition: 0.25s; position: relative;
+      border: 2.5px solid #384fae82; margin-bottom: 12px;
+    }
+    .project-card:hover { transform: translateY(-10px) scale(1.034); border-color: #384fae; }
+    .project-title { font-weight: 700; font-size: 1.2em; }
+    .project-desc { font-size: 0.99em; color: #dee7ffdb; margin-top: 8px; margin-bottom: 5px; }
+    .project-links { margin-top: 15px; }
+    .project-link {
+      background: linear-gradient(90deg,#6e8efb,#4f89ff 85%);
+      color: #fff; padding: 7px 16px; border-radius: 16px; font-weight: 600;
+      text-decoration: none; transition: 0.22s; margin-right: 8px; font-size: 0.98em;
+    }
+    .project-link:hover { background: #fff; color: #385adb; border: 1px solid #6e8efb; }
+
+    /* Certifications Section */
+    #certifications { scroll-margin-top: 80px; }
+    .cert-grid {
+      display: flex; flex-wrap: wrap; gap: 28px; justify-content: center;
+    }
+    .cert-card {
+      background: linear-gradient(120deg,#27408e 60%,#1a2980 100%);
+      border-radius: 16px;
+      box-shadow: 0 6px 16px #12217350;
+      padding: 16px 23px; min-width: 260px; min-height: 140px; text-align: left;
+      margin-bottom: 10px; position: relative; border: 2px solid #31468276; flex: 1 0 260px;
+    }
+    .cert-badge {
+      position: absolute; right: 20px; top: 10px;
+      padding: 6px 13px; background: linear-gradient(90deg,#51eaea,#4f89ff);
+      border-radius: 12px; color: #132048; font-weight: 700;
+      font-size: 0.93em; box-shadow: 0 1.5px 6px #1e226e4a;
+    }
+    .cert-title { font-weight: 700; font-size: 1.16em; letter-spacing: 1px; }
+    .cert-desc { font-size: 0.97em; margin-top: 9px; color: #dde6ffdb; }
+
+    /* Contact Section */
+    #contact { scroll-margin-top: 80px; }
+    .contact-box {
+      background: linear-gradient(125deg,#22306e 80%,#3b4898 100%);
+      border-radius: 20px; box-shadow: 0 8px 30px #15234544;
+      padding: 32px 26px; max-width: 420px;
+      margin: 0 auto;
+    }
+    .contact-box form { display: flex; flex-direction: column; gap: 15px;}
+    .contact-box input, .contact-box textarea {
+      padding: 10px 15px; border-radius: 9px; border: 1.5px solid #3b56b288;
+      font-size: 1em; background: #17254ca6; color: #fff; resize: vertical; transition: 0.17s;
+    }
+    .contact-box input:focus, .contact-box textarea:focus { border-color: #6e8efb; outline: none;}
+    .contact-box button {
+      background: linear-gradient(90deg,#6e8efb,#4f89ff); color: #fff; font-weight: 700;
+      border: none; border-radius: 13px; padding: 11px 0; font-size: 1em;
+      margin-top: 5px; cursor: pointer; box-shadow: 0 4px 18px #15234538; transition: 0.2s;
+    }
+    .contact-box button:hover { background: #fff; color: #314682; border: 1px solid #6e8efb; }
+    .contact-success { text-align: center; margin-top: 10px; color: #51eaea; font-weight: 700; display: none; }
+
+    footer { text-align: center; font-size: 0.98em; color: #b4caf3b5; margin: 50px 0 18px 0; padding-bottom: 10px; letter-spacing: 0.6px;}
+    @media (max-width: 700px) {
+      .section-title {font-size: 2em;}
+      nav .logo {font-size: 1.6em;}
+      #home h1 {font-size: 2.2em;}
+      section, .contact-box {padding: 23px 3vw;}
+      .projects-grid, .cert-grid {gap: 14px;}
+      .avatar-btn { top: 9px; left: 9px; width:44px; height:44px;}
+      .modal-photo {width:77px; height:77px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <!-- Avatar and Modal -->
+  <div class="avatar-btn" id="profileAvatar" title="Show profile">
+    <img src="santhosh.jpg" alt="Profile Photo"/>
+  </div>
+  <div class="profile-modal-bg" id="profileModalBg">
+    <div class="profile-modal">
+      <button class="modal-close" id="closeProfile" title="Close">&times;</button>
+      <img src="santhosh.jpg" alt="Photo" class="modal-photo">
+      <div class="modal-name">Santhosh B</div>
+      <div class="modal-title">IT Undergraduate | Full Stack devoloper | PSNACET </div>
+      <div class="modal-detail">Email: <a href="mailto:santhoshbalaji2005@gmail.com">santhoshbalaji2005@gmail.com</a></div>
+      <div class="modal-detail">Contact: <a href="tel:+919345641578">+91 9345641578</a></div>
+    </div>
+  </div>
+  <!-- Navigation -->
+  <nav>
+    <span class="logo">Santhosh B</span>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="download-btn" onclick="downloadResume()">Download Resume</button>
+  </nav>
+  <!-- Home Section -->
+  <section id="home">
+    <h1>Welcome to My Portfolio</h1>
+    <p>
+      I’m currently pursuing my Bachelor’s in Information Technology and exploring the exciting world of Full
+ Stack Development in Java, Websites and Artificial Intelligence. <br>Feel free to browse through my projects and certifications!
+    </p>
+  </section>
+  <!-- PROJECTS -->
+  <section id="projects">
+    <span class="section-title">Projects</span>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-title">AIML Project for Nerves</div>
+        <div class="project-desc">Innovative AI/ML solution for neurological diagnosis and prediction. (Add your summary here)</div>
+        <div class="project-links">
+          <a href="#" class="project-link">Live Demo</a>
+          <a href="#" class="project-link">GitHub</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Team Collaboration App</div>
+        <div class="project-desc">A real-time collaborative platform with chat, roles, and team management.</div>
+        <div class="project-links">
+          <a href="#" class="project-link">Preview</a>
+          <a href="#" class="project-link">GitHub</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Excel Web Viewer</div>
+        <div class="project-desc">Read, view, and interact with Excel sheets directly in your browser.</div>
+        <div class="project-links">
+          <a href="#" class="project-link">Try it</a>
+          <a href="#" class="project-link">Source</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Egg Timer</div>
+        <div class="project-desc">Simple, elegant timer app—perfect for recipes and productivity.</div>
+        <div class="project-links">
+          <a href="#" class="project-link">Try it</a>
+          <a href="#" class="project-link">Source</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Attendance Management System.</div>
+        <div class="project-desc"> Made an attendance maintanence system for my college</div>
+        <div class="project-links">
+          <a href="#" class="project-link">Try it</a>
+          <a href="#" class="project-link">Source</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <span class="section-title">Certifications</span>
+    <div class="cert-grid">
+        <div class="cert-card">
+        <div class="cert-badge">2025</div>
+        <div class="cert-title">Technovit 2025-VIT Chennai</div>
+        <div class="cert-desc">Won 2nd prize for a Medical AI System for Advanced RAG model</div>
+      </div>
+        <div class="cert-card">
+        <div class="cert-badge">2025</div>
+        <div class="cert-title">Hackovation 2.0 - VIT Vellore</div>
+        <div class="cert-desc">Top 10 in the Hackovation 2.0 in the Gravistas 2.0.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">2025</div>
+        <div class="cert-title">BlockSeBlock Hackathon</div>
+        <div class="cert-desc">Recognized for developing secure, scalable decentralized applications.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">2025</div>
+        <div class="cert-title">GDGHack2Skill Hackathon</div>
+        <div class="cert-desc">Awarded for outstanding teamwork and creative coding under pressure.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">2025</div>
+        <div class="cert-title">Udemy Java Course</div>
+        <div class="cert-desc">Completed advanced Java programming course with hands-on projects.</div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACT -->
+  <section id="contact">
+    <span class="section-title">Contact</span>
+    <div class="contact-box">
+      <form id="contactForm">
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+        <input type="email" id="email" name="email" placeholder="Your Email" required>
+        <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div class="contact-success" id="contactSuccess">Thank you! Redirecting to email...</div>
+    </div>
+  </section>
+  <footer>
+    &copy; 2025 Santhosh — PSNA College Of Engineering and Technology.
+  </footer>
+  <script>
+    // Profile Modal logic
+    const avatar = document.getElementById('profileAvatar');
+    const modalBg = document.getElementById('profileModalBg');
+    const closeBtn = document.getElementById('closeProfile');
+    avatar.onclick = function(){ modalBg.classList.add('open'); }
+    closeBtn.onclick = function(){ modalBg.classList.remove('open'); }
+    modalBg.onclick = function(e){
+      if(e.target === modalBg) modalBg.classList.remove('open');
+    }
+    // Smooth scroll for navigation
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    // Download Resume
+    function downloadResume() {
+      const link = document.createElement('a');
+      link.href = "santhoshb.pdf";
+      link.download = 'Santhoshb.pdf';
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+    // Contact form logic
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const userEmail = document.getElementById('email').value;
+      const msg = document.getElementById('message').value;
+      const subject = encodeURIComponent('Portfolio Contact from ' + name);
+      const body = encodeURIComponent(msg + '\n\nReply to: ' + userEmail);
+      const mailtoLink = "mailto:santhoshbalaji2005@gmail.com?subject=" + subject + "&body=" + body;
+      document.getElementById('contactSuccess').style.display = 'block';
+      setTimeout(() => {
+        window.location.href = mailtoLink;
+        document.getElementById('contactSuccess').style.display = 'none';
+        document.getElementById('contactForm').reset();
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
